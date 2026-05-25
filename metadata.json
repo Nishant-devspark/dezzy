@@ -1,0 +1,6 @@
+{
+  "name": "Dazzy Voice Companion",
+  "description": "A clever, sassy voice-only AI operating system companion with long-term memory of names and relationships, integrating 10 autonomous JARVIS-level capabilities alongside voice operation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

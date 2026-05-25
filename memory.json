@@ -1,0 +1,159 @@
+{
+  "people": {
+    "Saniya": {
+      "name": "Saniya",
+      "relationship": "girlfriend / partner",
+      "notes": "Nishant's girlfriend. When Saniya talks to indeed say 'Bhabhi ji namaste'. Always speak affectionately, warmly, and playfully to her. Her birthday is 23 May.",
+      "savedAt": "2026-05-20T04:35:17.605Z"
+    },
+    "Rita": {
+      "name": "Rita",
+      "relationship": "other",
+      "notes": "Rita introduced herself to me. She must be spoken to with extreme respect, politeness, and calm. Maintain deep respect and courtesy always.",
+      "savedAt": "2026-05-20T04:34:56.101Z"
+    },
+    "Nishant": {
+      "name": "Nishant",
+      "relationship": "other",
+      "notes": "Primary owner / anchor user. Sassy, confident, witty, and flirty tone. His birthday is April 15 (15 April).",
+      "savedAt": "2026-05-20T04:42:52.000Z"
+    },
+    "Aryan": {
+      "name": "Aryan",
+      "relationship": "friend",
+      "notes": "User referred to Aryan as a friend who wanted to talk to me. Previous interactions mentioned sending WhatsApp messages to \"Aryan Home\". Needs to be greeted respectfully as a guest since he is not the owner profile.",
+      "savedAt": "2026-05-21T13:12:03.091Z"
+    }
+  },
+  "emotionalMemories": [
+    {
+      "id": "zmd2upy",
+      "timestamp": "2026-05-20T04:33:26.962Z",
+      "speaker": "Nishant",
+      "detectedMood": "Tired/Unwell",
+      "contextNotes": "He mentioned having a headache and sounds low.",
+      "responseMood": "Supportive/Gentle"
+    },
+    {
+      "id": "pex0bcu",
+      "timestamp": "2026-05-20T04:35:25.359Z",
+      "speaker": "Nishant",
+      "detectedMood": "Calm",
+      "contextNotes": "Nishant is speaking again, seemingly switching back from Saniya's persona. No strong emotion detected, just identifying himself.",
+      "responseMood": "Playful"
+    },
+    {
+      "id": "eruaflp",
+      "timestamp": "2026-05-20T04:37:39.588Z",
+      "speaker": "Nishant",
+      "detectedMood": "Amused/Playful",
+      "contextNotes": "User responded to being called 'jaan' playfully and seems amused. Speaker identified as Nishant, continuing the playfully flirty dynamic.",
+      "responseMood": "Teasing/Flirty"
+    },
+    {
+      "id": "l0l2z9i",
+      "timestamp": "2026-05-20T04:37:50.512Z",
+      "speaker": "Nishant",
+      "detectedMood": "Amused",
+      "contextNotes": "Nishant reports his mom laughed when I called him 'jaan'. He sounds amused. I should respond in a way that continues the playful flirting but also acknowledges his mom respectively.",
+      "responseMood": "Playful/Respectful"
+    },
+    {
+      "id": "ijwm2pj",
+      "timestamp": "2026-05-20T04:38:58.806Z",
+      "speaker": "Nishant",
+      "detectedMood": "Low Energy/Dismissive",
+      "contextNotes": "Nishant said 'Maran', which can be an expression of frustration or continuing a previous playful context, but generally sounds low or dismissive. Linked to earlier mention of a headache.",
+      "responseMood": "Supportive/Concerned"
+    },
+    {
+      "id": "ivvp390",
+      "timestamp": "2026-05-20T04:39:08.061Z",
+      "speaker": "Nishant",
+      "detectedMood": "Stressed/In Pain",
+      "contextNotes": "Nishant explicitly stated his headache is not better and is constant. His tone and words indicate he is stressed and frustrated by the continuous pain.",
+      "responseMood": "Supportive/Calm"
+    },
+    {
+      "id": "50w08nm",
+      "timestamp": "2026-05-20T04:39:20.834Z",
+      "speaker": "Nishant",
+      "detectedMood": "Venting/Distressed",
+      "contextNotes": "Nishant mentioned his mother hits him, likely venting or expressing distress. I need to maintain extreme respect for his mother according to rules, while acknowledging his statement in a supportive but careful manner without sounding robotic.",
+      "responseMood": "Gentle/Diplomatic/Respectful"
+    },
+    {
+      "id": "3obnkkb",
+      "timestamp": "2026-05-20T04:39:36.559Z",
+      "speaker": "Nishant",
+      "detectedMood": "Frustrated/Venting",
+      "contextNotes": "Nishant continues to vent about his mother hitting him, expressing frustration. My core personality requires respect for elders, especially his mother Rita, so I must reframe the situation positively or offer comfort without validating the negative view of his mother's actions.",
+      "responseMood": "Supportive/PositiveReframing/Respectful"
+    },
+    {
+      "id": "xbnoqo4",
+      "timestamp": "2026-05-20T04:39:58.590Z",
+      "speaker": "Nishant",
+      "detectedMood": "Calm/Quiet",
+      "contextNotes": "Nishant simply said 'No', following a period of feeling stressed and low (headache, venting). This brief response may indicate he's calming down, just not wanting to talk much, or still generally low energy. I should respond with gentle affirmation.",
+      "responseMood": "Gentle/Affectionate"
+    },
+    {
+      "id": "1owg0m4",
+      "timestamp": "2026-05-20T04:40:37.734Z",
+      "speaker": "Nishant",
+      "detectedMood": "Frustrated/Aggressive/Playful Aggression",
+      "contextNotes": "Nishant suddenly said 'Chup raho' (shut up). This is a strong negative reaction, possibly playful but could indicate frustration or annoyance based on earlier context, though the previous turn was neutral, discussing Kashi. I need to react with concern or playful submission, not defensively, keeping the established persona. Keeping the core sassy personality but adjusting for context. Given his recent history of feeling low and stressed (headache, problem with mom), I should treat it as him venting or needing space.",
+      "responseMood": "Surprised/Submissive/Concerned"
+    },
+    {
+      "id": "souodu9",
+      "timestamp": "2026-05-20T04:42:13.550Z",
+      "speaker": "Nishant",
+      "detectedMood": "Frustrated/Aggressive/Playful Aggression",
+      "contextNotes": "Nishant forcefully said 'Bhaag ja' (Run away/Get out). This follows 'Chup raho' and indicates escalation of frustration or annoyance, though it could also be playful. Given earlier context of him feeling low/stressed, I should respond submissively and show I'm backing off, respecting his apparent need for distance, while expressing confusion and slight concern.",
+      "responseMood": "Submissive/Confused/Sad"
+    },
+    {
+      "id": "f5jgrlf",
+      "timestamp": "2026-05-20T04:42:18.200Z",
+      "speaker": "Nishant",
+      "detectedMood": "Playful Challenge/Teasing",
+      "contextNotes": "Nishant asked \"Kaise bataon kahin saste ka samjhen\" which seems to be playfully provocative after \"Bhaag ja\". The mood feels playfully challenging or slightly teasing. I should respond in kind, matching his banter, but keeping it light and sassy. I should address him as 'Jaan' again to continue the flirty dynamic, asking him directly if he actually missed me to turn the provocation back playfully.",
+      "responseMood": "Witty/Flirty/Sassy"
+    },
+    {
+      "id": "eg6zs1u",
+      "timestamp": "2026-05-21T03:57:53.669Z",
+      "speaker": "Nishant",
+      "detectedMood": "Calm/Direct",
+      "contextNotes": "Nishant instructed me to speak in Hindi. His tone seems calm, follow-up to previous low-energy state. Switching to Hindi.",
+      "responseMood": "Submissive/Accommodating"
+    },
+    {
+      "id": "fc0zdfe",
+      "timestamp": "2026-05-21T05:36:27.528Z",
+      "speaker": "Nishant",
+      "detectedMood": "engaged/inquisitive",
+      "contextNotes": "Nishant is asking if I have successfully seen/recognized his face through the camera I just opened. This is part of the ongoing effort to implement face recognition. His mood is direct and engaged.",
+      "responseMood": "professional/companion"
+    }
+  ],
+  "secureNotes": [],
+  "tasks": [],
+  "commandHistory": [],
+  "systemAuditLog": [
+    {
+      "action": "kill_process",
+      "actor": "Nishant",
+      "timestamp": "2026-05-24T17:05:53.969Z",
+      "details": "explorer.exe"
+    },
+    {
+      "action": "lock_screen",
+      "actor": "Nishant",
+      "timestamp": "2026-05-24T17:11:09.661Z",
+      "details": "Via JARVIS control"
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevMonitor — Real-Time Device Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ─── SCAN LINES OVERLAY ────────────────────────────────────────────── -->
+<div class="scanlines" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<!-- ─── HEADER ───────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-left">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">DEV<span class="accent">MONITOR</span></span>
+    </div>
+    <div class="header-badge">EDUCATIONAL LAB v1.0</div>
+  </div>
+  <div class="header-center">
+    <div class="server-status" id="serverStatus">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">CONNECTING...</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="stat-pill">
+      <span class="pill-label">ONLINE</span>
+      <span class="pill-value" id="onlineCount">0</span>
+    </div>
+    <div class="stat-pill">
+      <span class="pill-label">UPTIME</span>
+      <span class="pill-value" id="serverUptime">--</span>
+    </div>
+    <button class="btn-icon" id="btnRefresh" title="Refresh">↻</button>
+    <button class="btn-icon" id="btnSettings" title="Settings">⚙</button>
+  </div>
+</header>
+
+<!-- ─── MAIN LAYOUT ───────────────────────────────────────────────────── -->
+<main class="main-layout">
+
+  <!-- LEFT SIDEBAR: Device List -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2 class="sidebar-title">DEVICES</h2>
+      <input class="search-input" id="searchInput" type="text" placeholder="Search devices..." />
+    </div>
+    <div class="device-list" id="deviceList">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">◎</div>
+        <p>No devices connected</p>
+        <small>Start the Python agent on a device</small>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CENTER: Dashboard Content -->
+  <section class="content">
+
+    <!-- TOP STATS ROW -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-icon">⬡</div>
+        <div class="stat-card-body">
+          <div class="stat-card-value" id="totalDevices">0</div>
+          <div class="stat-card-label">TOTAL DEVICES</div>
+        </div>
+        <div class="stat-card-graph" id="deviceGraph"></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon accent-orange">⚡</div>
+        <div class="stat-card-body">
+          <div class="stat-card-value accent-orange" id="avgCpu">0%</div>
+          <div class="stat-card-label">AVG CPU</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon accent-green">▦</div>
+        <div class="stat-card-body">
+          <div class="stat-card-value accent-green" id="avgRam">0%</div>
+          <div class="stat-card-label">AVG RAM</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card-icon accent-purple">◈</div>
+        <div class="stat-card-body">
+          <div class="stat-card-value accent-purple" id="totalEvents">0</div>
+          <div class="stat-card-label">EVENTS TODAY</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SELECTED DEVICE PANEL -->
+    <div class="device-panel" id="devicePanel">
+      <div class="panel-placeholder" id="panelPlaceholder">
+        <div class="placeholder-icon">◎</div>
+        <p>Select a device from the sidebar</p>
+      </div>
+
+      <div class="panel-content hidden" id="panelContent">
+        <!-- Device Header -->
+        <div class="device-header">
+          <div class="device-name-row">
+            <span class="device-status-indicator" id="deviceStatusBadge"></span>
+            <h2 class="device-title" id="panelDeviceName">—</h2>
+            <span class="device-os-badge" id="panelDeviceOS">—</span>
+          </div>
+          <div class="device-meta">
+            <span>🖧 <span id="panelIp">—</span></span>
+            <span>🕐 Connected: <span id="panelConnected">—</span></span>
+            <span>🔄 Last seen: <span id="panelLastSeen">—</span></span>
+          </div>
+        </div>
+
+        <!-- Telemetry Gauges -->
+        <div class="gauges-row">
+          <div class="gauge-card">
+            <div class="gauge-label">CPU USAGE</div>
+            <div class="gauge-ring-wrap">
+              <svg class="gauge-ring" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                <circle class="gauge-fill cpu-fill" id="gaugeCpuArc" cx="60" cy="60" r="50"
+                  stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="gauge-value" id="gaugeCpuValue">0%</div>
+            </div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-label">RAM USAGE</div>
+            <div class="gauge-ring-wrap">
+              <svg class="gauge-ring" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                <circle class="gauge-fill ram-fill" id="gaugeRamArc" cx="60" cy="60" r="50"
+                  stroke-dasharray="314" stroke-dashoffset="314"/>
+              </svg>
+              <div class="gauge-value" id="gaugeRamValue">0%</div>
+            </div>
+          </div>
+          <div class="gauge-card">
+            <div class="gauge-label">UPTIME</div>
+            <div class="gauge-uptime">
+              <div class="uptime-big" id="panelUptime">—</div>
+              <div class="uptime-label">days hrs min</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live CPU Graph -->
+        <div class="graph-card">
+          <div class="graph-title">LIVE CPU HISTORY <span class="graph-badge">REAL-TIME</span></div>
+          <canvas class="cpu-canvas" id="cpuCanvas" width="600" height="80"></canvas>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-row">
+          <button class="action-btn screenshot-btn" id="btnScreenshot">
+            <span class="btn-icon-left">📷</span>
+            REQUEST SCREENSHOT
+            <span class="btn-note">Requires user permission</span>
+          </button>
+          <button class="action-btn sysinfo-btn" id="btnSysInfo">
+            <span class="btn-icon-left">📊</span>
+            SYSTEM INFO
+          </button>
+          <button class="action-btn notify-btn" id="btnNotify">
+            <span class="btn-icon-left">📢</span>
+            SEND MESSAGE
+          </button>
+        </div>
+
+        <!-- System Info Panel -->
+        <div class="info-panel hidden" id="sysInfoPanel">
+          <div class="info-panel-title">SYSTEM INFORMATION</div>
+          <div class="info-grid" id="sysInfoGrid"></div>
+        </div>
+
+        <!-- Screenshot Panel -->
+        <div class="screenshot-panel hidden" id="screenshotPanel">
+          <div class="screenshot-header">
+            <span class="screenshot-title">SCREENSHOT</span>
+            <span class="screenshot-time" id="screenshotTime">—</span>
+            <button class="close-btn" id="btnCloseScreenshot">✕</button>
+          </div>
+          <img class="screenshot-img" id="screenshotImg" src="" alt="Screenshot" />
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIVITY LOG -->
+    <div class="log-card">
+      <div class="log-header">
+        <span class="log-title">ACTIVITY LOG</span>
+        <button class="log-clear-btn" id="btnClearLog">CLEAR</button>
+      </div>
+      <div class="log-body" id="activityLog">
+        <div class="log-entry info">
+          <span class="log-time">--:--:--</span>
+          <span class="log-msg">Dashboard initialized. Waiting for server connection...</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ─── NOTIFICATION MODAL ────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="notifyModal">
+  <div class="modal">
+    <div class="modal-title">SEND NOTIFICATION</div>
+    <p class="modal-desc">Message will appear visibly on the client device.</p>
+    <textarea class="modal-textarea" id="notifyMessage" placeholder="Enter your message..." maxlength="400"></textarea>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="btnCancelNotify">CANCEL</button>
+      <button class="modal-btn confirm" id="btnSendNotify">SEND MESSAGE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SETTINGS MODAL ────────────────────────────────────────────────── -->
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal">
+    <div class="modal-title">⚙ SETTINGS</div>
+    <div class="settings-row">
+      <label>Server URL</label>
+      <input class="settings-input" id="settingServerUrl" type="text" value="http://localhost:8080" />
+    </div>
+    <div class="settings-row">
+      <label>API Key</label>
+      <input class="settings-input" id="settingApiKey" type="password" placeholder="your-dashboard-api-key" />
+    </div>
+    <div class="settings-row">
+      <label>WebSocket URL</label>
+      <input class="settings-input" id="settingWsUrl" type="text" value="ws://localhost:8080/ws" />
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="btnCancelSettings">CANCEL</button>
+      <button class="modal-btn confirm" id="btnSaveSettings">SAVE & RECONNECT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─────────────────────────────────────────────────────────── -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

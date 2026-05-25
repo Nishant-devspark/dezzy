@@ -1,0 +1,44 @@
+[
+  {
+    "command": "openapp",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 13,
+    "lastSeen": "2026-05-24T19:01:18.862Z"
+  },
+  {
+    "command": "analyzecurrentscreen",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 3,
+    "lastSeen": "2026-05-24T19:07:19.165Z"
+  },
+  {
+    "command": "openwebsite",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 1,
+    "lastSeen": "2026-05-24T18:52:02.162Z"
+  },
+  {
+    "command": "setbrightness",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 1,
+    "lastSeen": "2026-05-24T18:59:02.778Z"
+  },
+  {
+    "command": "setlabambiance",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 1,
+    "lastSeen": "2026-05-24T19:06:56.861Z"
+  },
+  {
+    "command": "settimer",
+    "hour": 0,
+    "dayOfWeek": 1,
+    "count": 1,
+    "lastSeen": "2026-05-24T19:10:11.772Z"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "server_url": "ws://localhost:8080/ws",
+  "jwt_secret": "your-super-secret-jwt-key-change-in-production-min-32-chars",
+  "device_name": "Lab-PC-01",
+  "group": "default",
+  "reconnect_interval": 5,
+  "max_reconnect_attempts": 10,
+  "telemetry_interval": 10,
+  "log_level": "INFO",
+  "screenshot_quality": 75
+}
